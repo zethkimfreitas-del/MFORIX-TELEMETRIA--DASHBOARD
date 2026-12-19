@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MFORIX Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- PAINEL LATERAL ESQUERDO (Evento, Rota, Faixa, Valor, Perda) -->
+    <aside class="sidebar">
+      <h2>Eventos &amp; Rotas</h2>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="evento">evt-002</span>
+          <span class="badge positivo">Positivo</span>
+        </div>
+        <div class="rota">Rota: 7.700 km</div>
+        <div class="valores">
+          <span>Valor: <strong>142</strong></span>
+          <span>Perda: <strong>5,0</strong></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="evento">evt-004</span>
+          <span class="badge positivo">Positivo</span>
+        </div>
+        <div class="rota">Rota: 7.700 km</div>
+        <div class="valores">
+          <span>Valor: <strong>139</strong></span>
+          <span>Perda: <strong>3,0</strong></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="evento">evt-003</span>
+          <span class="badge medio">Médio</span>
+        </div>
+        <div class="rota">Rota: 7.700 km</div>
+        <div class="valores">
+          <span>Valor: <strong>125</strong></span>
+          <span>Perda: <strong>0,0</strong></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="evento">evt-001</span>
+          <span class="badge negativo">Negativo</span>
+        </div>
+        <div class="rota">Rota: 7.700 km</div>
+        <div class="valores">
+          <span>Valor: <strong>119</strong></span>
+          <span>Perda: <strong>0,0</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DO GRÁFICO (Estilo Executivo) -->
+    <main class="main-chart">
+      <header class="chart-header">
+        <h1>MFORIX — Desempenho de Telemetria</h1>
+        <p>Rota de 7.700 km | Valores por ano</p>
+      </header>
+
+      <div class="chart-area">
+        <div class="y-axis">
+          <span>160</span>
+          <span>120</span>
+          <span>80</span>
+          <span>40</span>
+          <span>0</span>
+        </div>
+
+        <div class="bars">
+          <div class="bar-group">
+            <span class="val">118</span>
+            <div class="bar" style="height: 73%;"></div>
+            <span class="year">2019</span>
+          </div>
+          <div class="bar-group">
+            <span class="val">119</span>
+            <div class="bar" style="height: 74%;"></div>
+            <span class="year">2020</span>
+          </div>
+          <div class="bar-group">
+            <span class="val">121</span>
+            <div class="bar" style="height: 75%;"></div>
+            <span class="year">2021</span>
+          </div>
+          <div class="bar-group">
+            <span class="val">125</span>
+            <div class="bar" style="height: 78%;"></div>
+            <span class="year">2022</span>
+          </div>
+          <div class="bar-group">
+            <span class="val">133</span>
+            <div class="bar" style="height: 83%;"></div>
+            <span class="year">2023</span>
+          </div>
+          <div class="bar-group">
+            <span class="val">136</span>
+            <div class="bar" style="height: 85%;"></div>
+            <span class="year">2024</span>
+          </div>
+          <div class="bar-group">
+            <span class="val">139</span>
+            <div class="bar" style="height: 87%;"></div>
+            <span class="year">2025</span>
+          </div>
+          <div class="bar-group destaque">
+            <span class="val">142</span>
+            <div class="bar yellow" style="height: 89%;"></div>
+            <span class="year">2026*</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="chart-footer">
+        <span>Fonte: Telemetria MFORIX</span>
+        <span>*2026: janeiro a dezembro</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

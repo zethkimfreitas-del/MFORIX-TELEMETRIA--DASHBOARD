@@ -1,0 +1,232 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #061836 0%, #0b2a5c 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  padding: 16px 24px;
+  display: block;
+}
+
+.dashboard {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: flex-end;
+}
+
+.sidebar {
+  width: 255px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 16px;
+  padding-bottom: 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #9ad8ff;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid #67d7ff;
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.card:hover {
+  background: rgba(103, 215, 255, 0.14);
+  transform: translateX(4px);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.evento {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.positivo { background: #1d8cf8; color: #fff; }
+.medio { background: #67d7ff; color: #061836; }
+.negativo { background: #facc15; color: #061836; }
+
+.rota, .valores {
+  font-size: 11.5px;
+  color: #d6e4f0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.main-chart {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 8px;
+}
+
+.chart-header {
+  margin-bottom: 12px;
+}
+
+.chart-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.chart-header p {
+  font-size: 13px;
+  color: #c7dcf0;
+  margin-top: 3px;
+}
+
+.chart-area {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 270px;
+  margin: 8px 0 30px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  background: repeating-linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.14) 0 1px,
+    transparent 1px 54px
+  );
+}
+
+.y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  font-size: 11px;
+  color: #b7cde2;
+  text-align: right;
+  padding-right: 6px;
+}
+
+.bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  gap: 12px;
+}
+
+.bar-group {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+
+.bar {
+  width: 78%;
+  max-width: 44px;
+  background: #72dcff;
+  border-radius: 2px 2px 0 0;
+  transform-origin: bottom;
+  animation: subirBarra 0.9s ease-out both, flutuarBarra 3.2s ease-in-out 1s infinite;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.bar:hover {
+  filter: brightness(1.22);
+  transform: scaleX(1.08);
+}
+
+.bar.yellow {
+  background: #f6d32d;
+}
+
+@keyframes subirBarra {
+  from {
+    transform: scaleY(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes flutuarBarra {
+  0%, 100% {
+    transform: scaleY(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scaleY(0.92);
+    filter: brightness(1.12);
+  }
+}
+
+.bar-group:nth-child(2) .bar { animation-delay: 0s, 1.3s; }
+.bar-group:nth-child(3) .bar { animation-delay: 0s, 1.7s; }
+.bar-group:nth-child(4) .bar { animation-delay: 0s, 1.1s; }
+.bar-group:nth-child(5) .bar { animation-delay: 0s, 1.9s; }
+.bar-group:nth-child(6) .bar { animation-delay: 0s, 1.4s; }
+.bar-group:nth-child(7) .bar { animation-delay: 0s, 2.0s; }
+.bar-group:nth-child(8) .bar { animation-delay: 0s, 1.2s; }
+
+.val {
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #ffffff;
+}
+
+.bar-group.destaque .val {
+  color: #f6d32d;
+}
+
+.year {
+  position: absolute;
+  bottom: -22px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #e6f1fb;
+}
+
+.chart-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #b7cde2;
+}
